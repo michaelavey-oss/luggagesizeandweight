@@ -1,0 +1,583 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Luggage Size and Weight</title>
+<meta name="description" content="Will your bag fit? Enter your bag's size and weight to check carry-on, personal item and checked bag limits for every major US airline, in inches or centimeters.">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1952415003085369" crossorigin="anonymous"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<style>
+/* Layout: airport concourse. Photo sign as the header, a three-tier steel bag-sizer rack (title, measure, results) as the centerpiece, results board below. Single deliberate light "terminal" look. */
+:root{
+  --navy:#0B1F3A;
+  --navy-2:#13294b;
+  --orange:#FF8A00;
+  --white:#ffffff;
+  --ink:#0B1F3A;
+  --muted:#4b5d78;
+  --line:#d5dde8;
+  --steel-1:#f2f4f7;
+  --steel-2:#b9c1cc;
+  --steel-3:#8a94a2;
+  --fit:#1FA84F;
+  --nofit:#E5383B;
+  --na:#7d8a9c;
+  --warn:#F2B705;
+  --panel:rgba(255,255,255,.94);
+  --display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+  --body:"Barlow",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{background:#eef2f6}
+body{
+  margin:0;font-family:var(--body);font-size:16px;line-height:1.5;color:var(--ink);
+  background:#eef2f6 url("bg.jpg") center top / cover fixed no-repeat;
+  min-height:100vh;
+}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 8px}
+
+/* Header sign photo */
+.hero{display:block;border-radius:14px;overflow:hidden;box-shadow:0 10px 30px rgba(11,31,58,.18);background:var(--navy)}
+.hero img{display:block;width:100%;height:auto;aspect-ratio:1536/548;object-fit:cover;max-width:100%}
+.tagline{margin:18px 2px 22px;font-family:var(--display);font-weight:700;font-size:clamp(1.5rem,3.4vw,2.2rem);line-height:1.1;text-wrap:balance;letter-spacing:.2px}
+.tagline span{color:var(--orange)}
+
+.rack + .ad{max-width:820px;margin-left:auto;margin-right:auto;margin-top:34px}
+
+/* Bag sizer frame */
+.sizer{position:relative;padding:46px 22px 26px;border-radius:6px 6px 4px 4px;
+  background:linear-gradient(90deg,var(--steel-2),var(--steel-1) 18%,var(--steel-2) 40%,var(--steel-1) 70%,var(--steel-3));
+  box-shadow:0 14px 30px rgba(11,31,58,.22), inset 0 1px 0 rgba(255,255,255,.8)}
+.sizer::before,.sizer::after{content:"";position:absolute;bottom:-14px;width:30px;height:14px;background:var(--steel-3);border-radius:0 0 4px 4px}
+.sizer::before{left:24px}.sizer::after{right:24px}
+.sizer-plate{position:absolute;top:-24px;left:50%;transform:translateX(-50%);background:var(--navy);color:var(--white);font-family:var(--display);font-weight:800;letter-spacing:1.8px;text-transform:uppercase;font-size:clamp(1.15rem,3.6vw,1.6rem);line-height:1.1;padding:10px 24px;border-radius:6px;border:3px solid var(--orange);white-space:nowrap;max-width:calc(100% - 8px);box-shadow:0 6px 14px rgba(0,0,0,.25)}
+.sizer-plate b{color:var(--orange)}
+.cavity{position:relative;background:var(--panel);border-radius:4px;padding:24px 22px 22px;box-shadow:inset 0 2px 10px rgba(11,31,58,.18)}
+/* orange measure corners */
+.cavity::before,.cavity::after{content:"";position:absolute;width:26px;height:26px;border-color:var(--orange);border-style:solid;pointer-events:none}
+.cavity::before{top:8px;left:8px;border-width:4px 0 0 4px}
+.cavity::after{bottom:8px;right:8px;border-width:0 4px 4px 0}
+.ticks{position:absolute;left:0;right:0;top:0;height:9px;background:repeating-linear-gradient(90deg,var(--steel-3) 0 2px,transparent 2px 14px);opacity:.55;border-radius:4px 4px 0 0}
+
+.cavity h2{margin:0 0 4px;font-family:var(--display);font-size:1.9rem;line-height:1.1;text-align:center;text-wrap:balance}
+.sub{margin:0 auto 16px;color:var(--muted);text-align:center;max-width:46ch;text-wrap:balance}
+.toggles{justify-content:center}
+.toggles{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.toggle{display:inline-flex;border:2px solid var(--navy);border-radius:999px;overflow:hidden;background:var(--white)}
+.toggle button{border:0;background:transparent;color:var(--navy);font:700 .95rem var(--body);padding:8px 16px;cursor:pointer}
+.toggle button[aria-pressed="true"]{background:var(--navy);color:var(--white)}
+.toggle button:focus-visible,.go:focus-visible,select:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media(max-width:560px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+label{display:block;font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);margin-bottom:5px}
+input,select{width:100%;font:600 1.35rem var(--body);color:var(--ink);padding:11px 12px;border:2px solid var(--line);border-radius:10px;background:var(--white);font-variant-numeric:tabular-nums}
+select{font-size:1.05rem}
+input:focus,select:focus{outline:none;border-color:var(--orange)}
+input::placeholder{color:#cbd3de;font-weight:500;opacity:1}
+input:focus::placeholder{color:transparent}
+.empty-row{text-align:center;color:var(--muted);padding:22px 16px;font-weight:600}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:end;margin-top:14px}
+@media(max-width:560px){.row2{grid-template-columns:1fr}}
+.go{background:var(--orange);color:var(--navy);border:0;border-radius:10px;padding:13px 26px;font:800 1.15rem var(--display);letter-spacing:.8px;text-transform:uppercase;cursor:pointer;box-shadow:0 4px 0 #c96c00}
+.go:active{transform:translateY(2px);box-shadow:0 2px 0 #c96c00}
+.hint{font-size:.9rem;color:var(--muted);margin:12px 0 0}
+.tip-strong{font-size:1.08rem;font-weight:700;color:var(--ink);text-align:center;margin-top:16px;text-wrap:balance}
+.tagbtn{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;margin-top:14px;padding:14px 18px;border-radius:10px;background:var(--navy);color:var(--white);text-decoration:none;font:800 1.2rem var(--display);letter-spacing:.8px;text-transform:uppercase;box-shadow:0 4px 0 #050f1e;border:2px solid var(--orange)}
+.tagbtn:hover{background:#13294b}
+.tagbtn:active{transform:translateY(2px);box-shadow:0 2px 0 #050f1e}
+.tagbtn:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.tagbtn-icon{width:20px;height:28px;background:var(--orange);clip-path:polygon(25% 0,75% 0,100% 18%,100% 100%,0 100%,0 18%);position:relative;flex:none}
+.tagbtn-icon::after{content:"";position:absolute;top:4px;left:50%;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--navy)}
+.tagbtn-arrow{color:var(--orange);font-size:1.3rem}
+.go{transition:background-color .25s,box-shadow .25s,color .25s}
+.go.ok{background:var(--fit);color:var(--white);box-shadow:0 4px 0 #157a39}
+.go.bad{background:var(--nofit);color:var(--white);box-shadow:0 4px 0 #a82629}
+.lights{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+@media(max-width:480px){.lights{grid-template-columns:1fr}}
+.light{display:flex;flex-direction:column;gap:6px;padding:10px 12px 12px;border-radius:10px;background:#f4f6f9;border:2px solid var(--line);min-width:0}
+.light .lt-name{font-family:var(--display);font-size:1.1rem;letter-spacing:.5px;text-transform:uppercase;line-height:1.1}
+.dot{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:8px;align-items:start;margin:0}
+.dot i{width:16px;height:16px;margin-top:2px;border-radius:50%;background:#c4ccd7;box-shadow:inset 0 -2px 0 rgba(0,0,0,.15)}
+.dot .dl{font-size:.7rem;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--muted);line-height:1.2;display:block}
+.dot .dt{grid-column:2;font-size:.84rem;line-height:1.3;color:var(--muted);overflow-wrap:anywhere}
+.dot.g i{background:var(--fit);box-shadow:0 0 0 3px rgba(31,168,79,.22)}
+.dot.r i{background:var(--nofit);box-shadow:0 0 0 3px rgba(229,56,59,.22)}
+.dot.y i{background:var(--warn);box-shadow:0 0 0 3px rgba(242,183,5,.3)}
+.dot.r .dt{color:#9e2224;font-weight:600}
+.dot.y .dt{color:#7a5a00;font-weight:600}
+.light.on-green{border-color:var(--fit);background:#ecf8f0}
+.light.on-red{border-color:var(--nofit);background:#fdeeee}
+.light.on-yellow{border-color:var(--warn);background:#fff8e1}
+.intl{margin:10px 0 0;text-align:center;font-size:.86rem;color:#7a5a00;background:#fff8e1;border-radius:8px;padding:8px 12px}
+.go.warn{background:var(--warn);color:var(--navy);box-shadow:0 4px 0 #b88a00}
+.lights-for{margin:14px 0 0;font-size:.85rem;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--muted)}
+.lights-for b{color:var(--ink)}
+
+/* A-frame sign */
+.aframe{position:relative;padding-bottom:42px;max-width:440px;justify-self:center;width:100%}
+.board{position:relative;z-index:1;background:var(--navy);color:var(--white);border:8px solid #1d3558;border-radius:8px;box-shadow:0 16px 30px rgba(11,31,58,.3);overflow:hidden}
+.board-top{background:var(--orange);color:var(--navy);padding:14px 18px 12px;font-family:var(--display);font-weight:800;text-transform:uppercase;line-height:1.05;font-size:1.45rem;letter-spacing:.4px;text-align:center}
+.board-top small{display:block;font-size:.95rem;letter-spacing:1.2px;margin-bottom:2px}
+.fees{list-style:none;margin:0;padding:8px 18px 14px}
+.fees li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:baseline;padding:10px 0;border-bottom:1px dashed rgba(255,255,255,.22)}
+.fees li:last-child{border-bottom:0}
+.fees .what{font-weight:500;line-height:1.3}
+.fees .what em{display:block;font-style:normal;font-size:.82rem;color:#a9b8cf}
+.fees .cost{font-family:var(--display);font-weight:800;font-size:1.6rem;color:var(--orange);font-variant-numeric:tabular-nums;white-space:nowrap}
+.board-foot{padding:10px 18px 14px;font-size:.82rem;color:#c3cfe0;border-top:1px solid rgba(255,255,255,.12)}
+.legs{position:absolute;left:0;right:0;bottom:0;height:60px;z-index:0}
+.legs::before,.legs::after{content:"";position:absolute;bottom:0;width:12px;height:70px;background:linear-gradient(90deg,#26406a,#13294b);border-radius:3px}
+.legs::before{left:14%;transform:rotate(9deg);transform-origin:bottom}
+.legs::after{right:14%;transform:rotate(-9deg);transform-origin:bottom}
+
+
+/* Three-tier bag sizer rack */
+.rack{max-width:820px;margin:26px auto 0;display:flex;flex-direction:column;align-items:center}
+.rack-handle{width:calc(62% - 40px);height:30px;border:7px solid #a9b2be;border-bottom:0;border-radius:14px 14px 0 0;background:transparent;box-shadow:inset 0 2px 0 rgba(255,255,255,.6)}
+.tier{position:relative;width:100%;padding:12px 14px;
+  background:linear-gradient(90deg,var(--steel-3),var(--steel-1) 7%,var(--steel-2) 14%,#dfe3e9 50%,var(--steel-2) 86%,var(--steel-1) 93%,var(--steel-3));
+  border-radius:12px 12px 6px 6px;box-shadow:0 12px 24px rgba(11,31,58,.2),inset 0 2px 0 rgba(255,255,255,.7)}
+.tier::before{content:"";position:absolute;left:14px;right:14px;top:0;height:10px;background:linear-gradient(180deg,#8f99a7,#c3cad3);border-radius:0 0 4px 4px;opacity:.55}
+.t1{width:62%;border-radius:10px 10px 4px 4px}
+.t2{width:81%;margin-top:-2px}
+.t3{width:100%;margin-top:-2px}
+.panel{position:relative;background:var(--white);border:6px solid var(--navy);border-radius:3px;overflow:hidden}
+.strip{background:var(--orange);color:var(--navy);font-family:var(--display);font-weight:800;text-transform:uppercase;letter-spacing:1.6px;font-size:clamp(1rem,2.8vw,1.35rem);line-height:1.1;padding:9px 14px;text-align:center}
+.t1 .strip{font-size:clamp(1.2rem,3.6vw,1.75rem);padding:12px 14px}
+.strip span{color:var(--white)}
+.panel-body{padding:18px 20px 20px}
+.center{text-align:center}
+.big{margin:2px 0 4px;font-family:var(--display);font-weight:800;font-size:clamp(2rem,6vw,3.1rem);line-height:1;text-wrap:balance;color:var(--navy)}
+.lede{margin:0;font-family:var(--display);font-weight:700;font-size:clamp(1.15rem,3.2vw,1.55rem);line-height:1.15;color:var(--orange);text-wrap:balance}
+.panel-body .sub{margin:0 auto;color:var(--muted);max-width:44ch;text-wrap:balance}
+.panel-body .lights-for{margin-top:0;text-align:center}
+.feet{display:flex;justify-content:space-between;padding:0 30px;height:14px;margin-bottom:-14px}
+.feet i{width:44px;height:14px;background:#1b2330;border-radius:0 0 6px 6px}
+@media(max-width:480px){.tagbtn{font-size:1.02rem;letter-spacing:.4px;padding:12px 14px}}
+@media(max-width:700px){.t1{width:84%}.t2{width:92%}.rack-handle{width:calc(84% - 40px)}.tier{padding:9px 10px}.panel-body{padding:14px 14px 16px}}
+
+/* Multiple bags */
+.bag + .bag{margin-top:16px;padding-top:14px;border-top:2px dashed var(--line)}
+.bag-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.bag-head b{font-family:var(--display);font-size:1.25rem;letter-spacing:.5px;text-transform:uppercase}
+.rmbag{background:none;border:0;color:var(--muted);font:600 .92rem var(--body);text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:4px 6px}
+.rmbag:hover{color:var(--nofit)}
+.addbag{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;width:100%;margin-top:14px;padding:11px 14px;border:2px dashed var(--navy);border-radius:10px;background:transparent;color:var(--navy);font:700 1.02rem var(--body);cursor:pointer}
+.addbag span{font-size:1.3rem;line-height:1;color:var(--orange);font-weight:800}
+.addbag small{font-weight:500;color:var(--muted);font-size:.85rem}
+.addbag:hover{background:#f4f6f9}
+.addbag:focus-visible,.rmbag:focus-visible,.bagtab:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.multi{margin-bottom:14px}
+.bagtabs{display:grid;grid-template-columns:repeat(var(--n,2),minmax(0,1fr));gap:8px}
+@media(max-width:480px){.bagtabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.bagtab{display:flex;flex-direction:column;align-items:center;gap:1px;padding:9px 8px;border:2px solid var(--line);border-radius:10px;background:#f4f6f9;color:var(--ink);cursor:pointer;font:inherit;min-width:0}
+.bagtab b{font-family:var(--display);font-size:1.1rem;letter-spacing:.5px;text-transform:uppercase;line-height:1.1}
+.bagtab span{font-size:.85rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.bagtab span.over{color:#b3262a;font-weight:700}
+.bagtab[aria-selected="true"]{background:var(--navy);border-color:var(--navy);color:var(--white)}
+.bagtab[aria-selected="true"] span{color:#c3cfe0}
+.bagtab[aria-selected="true"] span.over{color:#ffb4b4}
+.total{margin:10px 0 0;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+.shift{margin:8px 0 0;text-align:center;font-size:.92rem;font-weight:600;border-radius:8px;padding:9px 12px;background:#ecf8f0;color:#157a39}
+.shift.warn{background:#fdeeee;color:#9e2224}
+
+/* Compare link + travel help */
+.compare{display:flex;align-items:center;justify-content:center;gap:6px;margin:12px auto 0;background:none;border:0;color:var(--navy);font:700 1rem var(--body);text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:6px 10px}
+.compare:focus-visible{outline:3px solid var(--orange);outline-offset:2px;border-radius:6px}
+.compare[aria-expanded="true"] span{display:inline-block;transform:rotate(180deg)}
+.help{max-width:820px;margin:24px auto 0;background:rgba(255,255,255,.94);border-radius:14px;padding:18px 18px 20px;box-shadow:0 10px 26px rgba(11,31,58,.12);border-top:6px solid var(--orange)}
+.help h2{margin:0 0 12px;font-family:var(--display);font-size:1.5rem;text-transform:uppercase;letter-spacing:.6px;text-align:center}
+.help-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.hbtn.wide{grid-column:span 2}
+@media(max-width:560px){.help-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.hbtn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center;min-height:68px;padding:10px 12px;border-radius:10px;background:var(--navy);color:var(--white);text-decoration:none;border:2px solid var(--navy);min-width:0}
+.hbtn .hb-title{font-family:var(--display);font-weight:800;font-size:1.1rem;letter-spacing:.5px;text-transform:uppercase;line-height:1.1;text-wrap:balance}
+.hbtn .soon{font-size:.72rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--orange)}
+.hbtn .sub{font-size:.78rem;font-weight:600;color:#c3cfe0}
+.hbtn[aria-disabled="true"]{cursor:default;opacity:.92}
+.hbtn:not([aria-disabled]):hover{background:#13305a;border-color:var(--orange)}
+.hbtn:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+
+/* Results board */
+.results{margin-top:30px;background:var(--panel);border-radius:14px;box-shadow:0 10px 26px rgba(11,31,58,.14);overflow:hidden}
+.results-head{background:var(--navy);color:var(--white);padding:14px 20px;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;justify-content:space-between}
+.results-head h2{margin:0;font-family:var(--display);font-size:1.6rem;letter-spacing:.5px;text-transform:uppercase}
+.results-head .bag{color:#c3cfe0;font-variant-numeric:tabular-nums}
+.results-head .bag b{color:var(--orange)}
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:520px}
+th,td{text-align:left;padding:12px 16px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:.75rem;text-transform:uppercase;letter-spacing:1px;color:var(--muted);background:#f6f8fb}
+td.air{font-weight:700;font-size:1.05rem}
+td.air small{display:block;font-weight:500;font-size:.8rem;color:var(--muted)}
+tr.picked td{background:#fff6ea}
+.badge{display:inline-block;padding:5px 11px;border-radius:999px;font-weight:700;font-size:.88rem;color:var(--white);white-space:nowrap}
+.fit{background:var(--fit)}.no{background:var(--nofit)}.na{background:var(--na)}
+.fee-note{font-size:.88rem;color:var(--muted)}
+.fine{padding:12px 20px 16px;font-size:.88rem;color:var(--muted);margin:0}
+.ad{margin-top:24px;border:2px dashed #aab6c6;border-radius:10px;padding:18px;text-align:center;color:#7d8a9c;background:rgba(255,255,255,.7);font-size:.9rem}
+
+footer{text-align:center;padding-block:28px 36px;color:var(--muted);font-size:.9rem}
+footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;margin-bottom:8px}
+footer a{color:var(--navy);font-weight:600}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="hero" href="#top" aria-label="Luggage Size and Weight home"><img src="sign.jpg" alt="Airport sign reading Luggage Size and Weight, luggagesizeandweight.com"></a>
+
+  <section class="rack" aria-labelledby="checkTitle">
+    <div class="rack-handle" aria-hidden="true"></div>
+
+    <div class="tier t1">
+      <div class="panel">
+        <div class="strip"><span>Bag sizer</span> · check here</div>
+        <div class="panel-body center">
+          <h1 id="checkTitle" class="big">Will your bag fit?</h1>
+          <p class="lede">Check before you get to the airport.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="tier t2">
+      <div class="panel">
+        <div class="strip">Step 1 · Measure your bag</div>
+        <div class="panel-body">
+          <div class="toggles">
+            <div class="toggle" role="group" aria-label="Length units">
+              <button type="button" id="u-in" data-len="in" aria-pressed="true">inches</button>
+              <button type="button" id="u-cm" data-len="cm" aria-pressed="false">cm</button>
+            </div>
+            <div class="toggle" role="group" aria-label="Weight units">
+              <button type="button" id="u-lb" data-wt="lb" aria-pressed="true">lb</button>
+              <button type="button" id="u-kg" data-wt="kg" aria-pressed="false">kg</button>
+            </div>
+          </div>
+          <div id="bags">
+            <div class="bag" data-bag="1">
+              <div class="bag-head" hidden><b>Bag 1</b></div>
+              <div class="grid">
+                <div><label for="l">Height (<span class="lu">in</span>)</label><input id="l" type="number" min="0" step="0.1" inputmode="decimal" placeholder="22"></div>
+                <div><label for="w">Width (<span class="lu">in</span>)</label><input id="w" type="number" min="0" step="0.1" inputmode="decimal" placeholder="14"></div>
+                <div><label for="h">Depth (<span class="lu">in</span>)</label><input id="h" type="number" min="0" step="0.1" inputmode="decimal" placeholder="9"></div>
+                <div><label for="wt">Weight (<span class="wu">lb</span>)</label><input id="wt" type="number" min="0" step="0.1" inputmode="decimal" placeholder="18"></div>
+              </div>
+            </div>
+          </div>
+          <button type="button" class="addbag" id="addBag"><span aria-hidden="true">+</span> Add another bag <small>Compare up to 4</small></button>
+          <div class="row2">
+            <div><label for="air">My airline</label>
+              <select id="air"><option value="">Show all airlines</option></select></div>
+            <button class="go" id="go" type="button">See if my bag fits</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tier t3">
+      <div class="panel">
+        <div class="strip">Step 2 · Your results</div>
+        <div class="panel-body">
+          <div class="multi" id="multi" hidden>
+            <div class="bagtabs" id="bagTabs" role="tablist" aria-label="Choose a bag to see its results"></div>
+            <p class="total" id="totalWt"></p>
+            <p class="shift" id="shiftTip" hidden></p>
+          </div>
+          <p class="lights-for" id="lightsFor">Results for <b>American</b></p>
+          <div class="lights" aria-live="polite">
+            <div class="light" id="lt-personal"><b class="lt-name">Personal item</b><p class="dot" data-k="size"><i aria-hidden="true"></i><span><span class="dl">Size</span><span class="dt"></span></span></p><p class="dot" data-k="wt"><i aria-hidden="true"></i><span><span class="dl">Weight</span><span class="dt"></span></span></p></div>
+            <div class="light" id="lt-carry"><b class="lt-name">Carry-on</b><p class="dot" data-k="size"><i aria-hidden="true"></i><span><span class="dl">Size</span><span class="dt"></span></span></p><p class="dot" data-k="wt"><i aria-hidden="true"></i><span><span class="dl">Weight</span><span class="dt"></span></span></p></div>
+            <div class="light" id="lt-checked"><b class="lt-name">Checked</b><p class="dot" data-k="size"><i aria-hidden="true"></i><span><span class="dl">Size</span><span class="dt"></span></span></p><p class="dot" data-k="wt"><i aria-hidden="true"></i><span><span class="dl">Weight</span><span class="dt"></span></span></p></div>
+          </div>
+          <p class="intl" id="intlNote" hidden>Flying internationally? Many airlines weigh carry-ons, often around 7 to 10 kg (15 to 22 lb).</p>
+          <button type="button" class="compare" id="compareBtn" aria-expanded="false" aria-controls="resultsBox">Compare all airlines and fees <span aria-hidden="true">▾</span></button>
+          <p class="hint tip-strong">Measure with wheels, handles and outside pockets included. That's where most bags fail at the gate.</p>
+          <a class="tagbtn" href="tag.html"><span class="tagbtn-icon" aria-hidden="true"></span>Get a free printable luggage tag<span class="tagbtn-arrow" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <div class="feet" aria-hidden="true"><i></i><i></i></div>
+    </div>
+  </section>
+
+  <div class="ad">Ad space</div>
+
+  <section class="help" aria-labelledby="helpTitle">
+    <h2 id="helpTitle">Travel help</h2>
+    <div class="help-grid">
+      <a class="hbtn wide" href="news.html"><span class="hb-title">Baggage news and updates</span><span class="sub">Latest headlines</span></a>
+      <a class="hbtn" href="american-airlines-carry-on-size.html"><span class="hb-title">American</span><span class="sub">Phone and bag rules</span></a>
+      <a class="hbtn" href="delta-carry-on-size.html"><span class="hb-title">Delta</span><span class="sub">Phone and bag rules</span></a>
+      <a class="hbtn" href="united-airlines-carry-on-size.html"><span class="hb-title">United</span><span class="sub">Phone and bag rules</span></a>
+      <a class="hbtn" href="southwest-airlines-carry-on-size.html"><span class="hb-title">Southwest</span><span class="sub">Phone and bag rules</span></a>
+      <a class="hbtn wide" href="#essentials" aria-disabled="true"><span class="hb-title">My favorite travel essentials</span><span class="soon">Coming soon</span></a>
+    </div>
+  </section>
+
+  <section class="results" id="resultsBox" aria-labelledby="resTitle" hidden>
+    <div class="results-head">
+      <h2 id="resTitle">Departures: your bag</h2>
+      <span class="bag" id="bagSummary"></span>
+    </div>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Airline</th><th>Carry-on</th><th>Personal item</th><th>Checked overweight fee</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <p class="fine">Airlines have the final say, so confirm with yours before you fly.</p>
+  </section>
+
+  <div class="ad">Ad space</div>
+</div>
+
+<footer class="wrap">
+  <nav><a href="about.html">About</a><a href="tag.html">Printable luggage tag</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="contact.html">Contact</a></nav>
+  © 2026 Keen Pilot Labs · luggagesizeandweight.com
+</footer>
+
+<script>
+// Limits in inches and pounds. carry/personal: [a,b,c] or null (no set size). carryLb: carry-on weight limit or null. freeLb: checked free weight.
+const AIRLINES = [
+  {name:"Alaska",    carry:[22,14,9],  personal:null,           carryLb:null, freeLb:50, fee:"$100 / $200", tiers:[[70,100],[100,200]], oversize:200},
+  {name:"Allegiant", carry:[22,16,10], personal:[16,15,7],      carryLb:null, freeLb:50, fee:"$50 / $75",   tiers:[[70,50],[99,75]],    oversize:75},
+  {name:"American",  carry:[22,14,9],  personal:[18,14,8],      carryLb:null, freeLb:50, fee:"$100 / $200", tiers:[[70,100],[100,200]], oversize:200},
+  {name:"Delta",     carry:[22,14,9],  personal:null,           carryLb:null, freeLb:50, fee:"$100 / $200", tiers:[[70,100],[100,200]], oversize:200},
+  {name:"Frontier",  carry:[24,16,10], personal:[18,14,8],      carryLb:35,   freeLb:40, fee:"$75 / $129",  tiers:[[50,75],[99.99,129]], oversize:75},
+  {name:"Hawaiian",  carry:[22,14,9],  personal:null,           carryLb:25,   freeLb:50, fee:"$100 / $200", tiers:[[70,100],[100,200]], oversize:200},
+  {name:"JetBlue",   carry:[22,14,9],  personal:[17,13,8],      carryLb:null, freeLb:50, fee:"$150",        tiers:[[99,150]],           oversize:150},
+  {name:"Southwest", carry:[24,16,10], personal:[18.5,13.5,8.5],carryLb:null, freeLb:50, fee:"$100 / $200", tiers:[[70,100],[100,200]], oversize:200},
+  {name:"United",    carry:[22,14,9],  personal:[17,10,9],      carryLb:null, freeLb:50, fee:"$100 / $200", tiers:[[70,100],[100,200]], oversize:200}
+];
+const CHECKED_MAX_LINEAR = 62;
+let lenUnit="in", wtUnit="lb";
+const $=id=>document.getElementById(id);
+
+const sel=$("air");
+AIRLINES.forEach(a=>{const o=document.createElement("option");o.value=a.name;o.textContent=a.name;sel.appendChild(o);});
+sel.value="American";
+// A link like index.html?airline=Delta presets the picker (used by the airline pages).
+try{const q=new URLSearchParams(location.search).get("airline");const m=q&&AIRLINES.find(a=>a.name.toLowerCase()===q.toLowerCase());if(m)sel.value=m.name;}catch(e){}
+
+// Each light has two dots: size and weight. State: "g" green, "r" red, "y" yellow, "" grey.
+function fitInfo(bag,limit){
+  const lim=[...limit].sort((a,b)=>b-a);
+  const names=["tall","wide","deep"]; let worst=0, idx=0;
+  bag.forEach((s,i)=>{const o=s-lim[i]; if(o>worst){worst=o;idx=i;}});
+  return worst>0.001?fmtLen(worst)+" too "+names[idx]:null;
+}
+const NOWT={st:"y",t:"Add your weight"};
+function lightPersonal(a,bag,weight){
+  let size;
+  if(!a.personal) size={st:"g",t:"No set size. Must fit under the seat"};
+  else {const o=fitInfo(bag,a.personal); size=o?{st:"r",t:o}:{st:"g",t:"Fits, max "+dims(a.personal)};}
+  const wt=weight>0?{st:"g",t:"No limit on US flights"}:NOWT;
+  return {size,wt};
+}
+function lightCarry(a,bag,weight){
+  const o=fitInfo(bag,a.carry);
+  const size=o?{st:"r",t:o}:{st:"g",t:"Fits, max "+dims(a.carry)};
+  let wt;
+  if(!(weight>0)) wt=NOWT;
+  else if(a.carryLb && weight>a.carryLb) wt={st:"r",t:fmtWt(weight-a.carryLb)+" over the "+fmtWt(a.carryLb)+" limit"};
+  else if(a.carryLb) wt={st:"g",t:"Under the "+fmtWt(a.carryLb)+" limit"};
+  else wt={st:"g",t:"No limit on US flights"};
+  return {size,wt};
+}
+function lightChecked(a,bag,weight){
+  const linear=bag.reduce((s,v)=>s+v,0);
+  const size=linear>CHECKED_MAX_LINEAR+0.001
+    ?{st:"r",t:fmtLen(linear-CHECKED_MAX_LINEAR)+" over the 62 in limit. About $"+a.oversize+" extra"}
+    :{st:"g",t:"Under the 62 in limit"};
+  let wt;
+  if(!(weight>0)) wt={st:"y",t:"Add your weight to check fees"};
+  else if(weight>a.freeLb){
+    const tier=a.tiers.find(t=>weight<=t[0]);
+    wt=tier?{st:"r",t:fmtWt(weight-a.freeLb)+" overweight. About $"+tier[1]+" extra"}
+           :{st:"r",t:"Too heavy to check (over "+fmtWt(a.tiers[a.tiers.length-1][0])+")"};
+  } else wt={st:"g",t:"Under the "+fmtWt(a.freeLb)+" free limit"};
+  return {size,wt};
+}
+function overall(l){const s=[l.size.st,l.wt.st];return s.includes("r")?"red":s.includes("y")?"yellow":s.includes("")?"grey":"green";}
+function setLight(id,l){
+  const el=$(id); el.classList.remove("on-green","on-red","on-yellow");
+  const o=overall(l); if(o!=="grey") el.classList.add("on-"+o);
+  [["size",l.size],["wt",l.wt]].forEach(([k,d])=>{
+    const dot=el.querySelector('[data-k="'+k+'"]'); dot.className="dot "+d.st; dot.querySelector(".dt").textContent=d.t;
+  });
+}
+function greyAll(text){["lt-personal","lt-carry","lt-checked"].forEach(id=>setLight(id,{size:{st:"",t:text},wt:{st:"",t:text}}));$("intlNote").hidden=true;}
+function updateLights(bag,weight){
+  const a=AIRLINES.find(x=>x.name===sel.value);
+  if(!a){
+    $("lightsFor").innerHTML="Pick your airline above to light these up";
+    greyAll("Choose an airline");
+    return null;
+  }
+  $("lightsFor").innerHTML="Results for "+(bagCount>1?"<b>Bag "+activeBag+"</b> on ":"")+"<b>"+a.name+"</b>";
+  const p=lightPersonal(a,bag,weight), c=lightCarry(a,bag,weight), k=lightChecked(a,bag,weight);
+  setLight("lt-personal",p); setLight("lt-carry",c); setLight("lt-checked",k);
+  $("intlNote").hidden=weight>0;
+  return [p,c,k].map(overall);
+}
+
+function fmtLen(inches){return lenUnit==="cm"?(inches*2.54).toFixed(1)+" cm":(+inches.toFixed(1))+" in";}
+function fmtWt(lb){return wtUnit==="kg"?(lb/2.2046).toFixed(1)+" kg":(+lb.toFixed(1))+" lb";}
+function dims(arr){return arr.map(v=>lenUnit==="cm"?Math.round(v*2.54):v).join(" × ")+" "+lenUnit;}
+
+function check(bag,limit,weight,maxWeight){
+  if(!limit) return '<span class="badge na">Under seat, no set size</span>';
+  const lim=[...limit].sort((a,b)=>b-a);
+  let over=0; bag.forEach((s,i)=>{over=Math.max(over,s-lim[i]);});
+  if(over>0.001) return '<span class="badge no">'+fmtLen(over)+' too big</span>';
+  if(maxWeight && weight>maxWeight) return '<span class="badge no">'+fmtWt(weight-maxWeight)+' too heavy</span>';
+  return '<span class="badge fit">Fits</span>';
+}
+
+// ---- Bags: bag 1 uses ids l,w,h,wt; bags 2-4 use l2,w2,h2,wt2 and so on ----
+const MAX_BAGS=4;
+let bagCount=1, activeBag=1;
+const ids=n=>n===1?{l:"l",w:"w",h:"h",wt:"wt"}:{l:"l"+n,w:"w"+n,h:"h"+n,wt:"wt"+n};
+function bagInputs(n){const i=ids(n);return {l:$(i.l),w:$(i.w),h:$(i.h),wt:$(i.wt)};}
+function readBag(n){
+  const f=bagInputs(n), toIn=v=>lenUnit==="cm"?v/2.54:v;
+  const sides=[f.l,f.w,f.h].map(x=>parseFloat(x.value));
+  const wRaw=parseFloat(f.wt.value);
+  return {sides, ok:sides.every(v=>v>0), bag:sides.map(toIn).sort((a,b)=>b-a),
+          wRaw, weight:wRaw>0?(wtUnit==="kg"?wRaw*2.2046:wRaw):0};
+}
+function bagHTML(n){
+  const i=ids(n), f=(id,label,unit,ph)=>'<div><label for="'+id+'">'+label+' (<span class="'+unit+'">'+(unit==="lu"?lenUnit:wtUnit)+'</span>)</label><input id="'+id+'" type="number" min="0" step="0.1" inputmode="decimal" placeholder="'+ph+'"></div>';
+  return '<div class="bag-head"><b>Bag '+n+'</b><button type="button" class="rmbag" data-rm="'+n+'">Remove</button></div>'+
+    '<div class="grid">'+f(i.l,"Height","lu","22")+f(i.w,"Width","lu","14")+f(i.h,"Depth","lu","9")+f(i.wt,"Weight","wu","18")+'</div>';
+}
+function addBag(){
+  if(bagCount>=MAX_BAGS) return;
+  bagCount++;
+  const d=document.createElement("div"); d.className="bag"; d.dataset.bag=bagCount; d.innerHTML=bagHTML(bagCount);
+  $("bags").appendChild(d);
+  activeBag=bagCount; syncBags(); run();
+  bagInputs(bagCount).l.focus();
+}
+function removeBag(n){
+  // shift later bags' values down, then drop the last bag
+  for(let j=n;j<bagCount;j++){const a=bagInputs(j), b=bagInputs(j+1); ["l","w","h","wt"].forEach(k=>a[k].value=b[k].value);}
+  document.querySelector('.bag[data-bag="'+bagCount+'"]').remove();
+  bagCount--; if(activeBag>bagCount) activeBag=bagCount; if(activeBag===n && n>bagCount) activeBag=bagCount;
+  syncBags(); run();
+}
+function syncBags(){
+  const multi=bagCount>1;
+  document.querySelector('.bag[data-bag="1"] .bag-head').hidden=!multi;
+  $("addBag").hidden=bagCount>=MAX_BAGS;
+  $("multi").hidden=!multi;
+  $("go").dataset.label=multi?"See if my bags fit":"See if my bag fits";
+  if(!$("go").classList.contains("ok")&&!$("go").classList.contains("bad")&&!$("go").classList.contains("warn")) $("go").textContent=$("go").dataset.label;
+}
+$("addBag").addEventListener("click",addBag);
+$("bags").addEventListener("click",e=>{const b=e.target.closest("[data-rm]"); if(b) removeBag(+b.dataset.rm);});
+$("bags").addEventListener("input",run);
+$("bagTabs").addEventListener("click",e=>{const t=e.target.closest("[data-tab]"); if(t){activeBag=+t.dataset.tab; run();}});
+
+function renderMulti(a){
+  if(bagCount<2) return;
+  const bags=[]; for(let n=1;n<=bagCount;n++) bags.push(readBag(n));
+  const free=a?a.freeLb:null;
+  $("bagTabs").style.setProperty("--n",bagCount);
+  $("bagTabs").innerHTML=bags.map((b,i)=>{
+    const n=i+1, over=free && b.weight>free;
+    return '<button type="button" class="bagtab" role="tab" data-tab="'+n+'" aria-selected="'+(n===activeBag)+'"><b>Bag '+n+'</b><span class="'+(over?"over":"")+'">'+(b.weight?fmtWt(b.weight):"No weight yet")+'</span></button>';
+  }).join("");
+  const weighed=bags.map((b,i)=>({n:i+1,w:b.weight})).filter(x=>x.w>0);
+  const total=weighed.reduce((s,x)=>s+x.w,0);
+  $("totalWt").textContent=weighed.length?"Total weight: "+fmtWt(total)+" across "+weighed.length+" bag"+(weighed.length>1?"s":""):"Add weights to see your total";
+  const tip=$("shiftTip"); tip.className="shift"; tip.hidden=true;
+  if(!free || weighed.length<2) return;
+  const over=weighed.filter(x=>x.w>free+0.001), under=weighed.filter(x=>x.w<free);
+  if(!over.length){tip.hidden=false; tip.textContent="Every bag is under the "+fmtWt(free)+" checked bag limit on "+a.name+"."; return;}
+  if(total>free*weighed.length+0.001){tip.hidden=false; tip.className="shift warn";
+    tip.textContent="Your bags weigh more than "+weighed.length+" × "+fmtWt(free)+" in total, so at least one will pay an overweight fee on "+a.name+"."; return;}
+  const room=under.map(x=>({n:x.n,r:free-x.w})), moves=[];
+  over.forEach(o=>{let need=o.w-free; room.sort((p,q)=>q.r-p.r);
+    for(const r of room){ if(need<=0.001) break; const m=Math.min(need,r.r); if(m>0.001){moves.push("move about "+fmtWt(Math.ceil(m*10)/10)+" from Bag "+o.n+" to Bag "+r.n); r.r-=m; need-=m;} }});
+  tip.hidden=false;
+  const txt=moves.slice(0,3).join(", then ");
+  tip.textContent="Tip: "+txt.charAt(0).toUpperCase()+txt.slice(1)+" to keep every bag under "+fmtWt(free)+" and skip the overweight fee.";
+}
+
+function convertInputs(fromLen,toLen,fromWt,toWt){
+  const conv=(el,f)=>{const v=parseFloat(el.value); if(v>0) el.value=f(v).toFixed(1).replace(/\.0$/,"");};
+  for(let n=1;n<=bagCount;n++){const b=bagInputs(n);
+    if(fromLen!==toLen) [b.l,b.w,b.h].forEach(el=>conv(el,v=>toLen==="cm"?v*2.54:v/2.54));
+    if(fromWt!==toWt) conv(b.wt,v=>toWt==="kg"?v/2.2046:v*2.2046);
+  }
+}
+
+document.querySelectorAll("[data-len]").forEach(b=>b.addEventListener("click",()=>{
+  const to=b.dataset.len; if(to===lenUnit) return;
+  convertInputs(lenUnit,to,wtUnit,wtUnit); lenUnit=to;
+  document.querySelectorAll("[data-len]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));
+  document.querySelectorAll(".lu").forEach(s=>s.textContent=to); run();
+}));
+document.querySelectorAll("[data-wt]").forEach(b=>b.addEventListener("click",()=>{
+  const to=b.dataset.wt; if(to===wtUnit) return;
+  convertInputs(lenUnit,lenUnit,wtUnit,to); wtUnit=to;
+  document.querySelectorAll("[data-wt]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));
+  document.querySelectorAll(".wu").forEach(s=>s.textContent=to); run();
+}));
+
+function run(){
+  const air=AIRLINES.find(x=>x.name===sel.value);
+  renderMulti(air);
+  const cur=readBag(activeBag), sides=cur.sides, label=bagCount>1?"Bag "+activeBag:"Your bag";
+  if(!cur.ok){
+    $("bagSummary").textContent="Enter height, width and depth to check "+(bagCount>1?"Bag "+activeBag:"your bag")+".";
+    $("rows").innerHTML='<tr><td colspan="4" class="empty-row">Enter your bag size above to see every airline.</td></tr>';
+    greyAll(bagCount>1?"Enter Bag "+activeBag+"'s size":"Enter your bag size");
+    $("lightsFor").innerHTML=bagCount>1?"Results for <b>Bag "+activeBag+"</b>":(air?"Results for <b>"+air.name+"</b>":"Pick your airline above to light these up");
+    return null;
+  }
+  const bag=cur.bag, wRaw=cur.wRaw, weight=cur.weight;
+  $("bagSummary").innerHTML=label+": <b>"+sides.map(v=>+v.toFixed(1)).join(" × ")+" "+lenUnit+"</b>"+(weight?" · <b>"+wRaw+" "+wtUnit+"</b>":"");
+  const picked=sel.value;
+  const list=picked?[...AIRLINES].sort((a,b)=>(b.name===picked)-(a.name===picked)):AIRLINES;
+  $("rows").innerHTML=list.map(a=>
+    '<tr class="'+(a.name===picked?"picked":"")+'"><td class="air">'+a.name+'<small>Carry-on '+dims(a.carry)+'</small></td>'+
+    '<td>'+check(bag,a.carry,weight,a.carryLb)+'</td>'+
+    '<td>'+check(bag,a.personal,0,null)+'</td>'+
+    '<td class="fee-note">'+a.fee+(a.freeLb?'<br>after '+fmtWt(a.freeLb):'')+'</td></tr>'
+  ).join("");
+  return updateLights(bag,weight);
+}
+let flashTimer=null;
+function flashButton(states){
+  const b=$("go"); clearTimeout(flashTimer); b.classList.remove("ok","bad","warn");
+  const base=b.dataset.label||"See if my bag fits";
+  if(!states){b.textContent=base;return;}
+  const cls=states.includes("red")?"bad":states.includes("yellow")?"warn":"ok";
+  b.classList.add(cls);
+  b.textContent=cls==="bad"?"Check the red lights":cls==="warn"?"Add your weight to finish":"All good!";
+  flashTimer=setTimeout(()=>{b.classList.remove("ok","bad","warn");b.textContent=base;},2600);
+}
+$("go").addEventListener("click",()=>{const r=run();flashButton(r);if(!r){const f=bagInputs(activeBag);const e=[f.l,f.w,f.h].find(i=>!(parseFloat(i.value)>0));if(e){e.focus();return;}}document.querySelector(".lights").scrollIntoView({block:"nearest",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});});
+
+document.querySelectorAll('.hbtn[aria-disabled="true"]').forEach(a=>a.addEventListener("click",e=>e.preventDefault()));
+$("compareBtn").addEventListener("click",()=>{
+  const box=$("resultsBox"), btn=$("compareBtn"), open=box.hidden;
+  box.hidden=!open; btn.setAttribute("aria-expanded",String(open));
+  btn.firstChild.textContent=open?"Hide airline comparison ":"Compare all airlines and fees ";
+  if(open) box.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+});
+sel.addEventListener("change",run);
+syncBags();
+run();
+</script>
+
+</body>
+</html>

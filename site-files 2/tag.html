@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Printable Luggage Tag</title>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1952415003085369" crossorigin="anonymous"></script>
+<meta name="description" content="Make a free printable luggage tag. Type your name and phone, preview it live, and print two tags on plain paper.">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&family=Caveat:wght@600;700&display=swap">
+<style>
+/* Layout: same concourse as the checker. Sign header, then a spiral notebook page (form) beside a live luggage tag on a string. Print shows only two tags with cut lines. */
+:root{
+  --navy:#0B1F3A;
+  --orange:#FF8A00;
+  --white:#ffffff;
+  --ink:#0B1F3A;
+  --muted:#4b5d78;
+  --line:#d5dde8;
+  --paper:#fffdf6;
+  --rule:#c9dbef;
+  --margin:#f4a6a6;
+  --fit:#1FA84F;
+  --display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+  --body:"Barlow",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --hand:"Caveat","Segoe Print","Bradley Hand",cursive;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{background:#eef2f6}
+body{margin:0;font-family:var(--body);font-size:16px;line-height:1.5;color:var(--ink);
+  background:#eef2f6 url("bg.jpg") center top / cover fixed no-repeat;min-height:100vh;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 8px}
+.hero{display:block;border-radius:14px;overflow:hidden;box-shadow:0 10px 30px rgba(11,31,58,.18);background:var(--navy)}
+.hero img{display:block;width:100%;height:auto;aspect-ratio:1536/548;object-fit:cover;max-width:100%}
+.crumb{display:inline-flex;align-items:center;gap:6px;margin:16px 2px 0;font-weight:700;color:var(--navy);text-decoration:none;background:rgba(255,255,255,.85);padding:6px 12px;border-radius:999px}
+.crumb:hover{background:var(--white)}
+.tagline{margin:12px 2px 22px;font-family:var(--display);font-weight:700;font-size:clamp(1.5rem,3.4vw,2.2rem);line-height:1.1;text-wrap:balance}
+.tagline span{color:var(--orange)}
+
+.layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:32px;align-items:start}
+@media(max-width:880px){.layout{grid-template-columns:1fr}}
+
+/* Notebook page */
+.notebook{position:relative;background:var(--paper);border-radius:4px 10px 10px 4px;
+  box-shadow:0 1px 0 #e9e2cf,0 2px 0 #fbf7ea,0 3px 0 #e6dfcb,0 16px 34px rgba(11,31,58,.2);
+  padding:30px 26px 28px 74px;
+  background-image:
+    linear-gradient(90deg,transparent 58px,var(--margin) 58px,var(--margin) 60px,transparent 60px),
+    repeating-linear-gradient(180deg,transparent 0 35px,var(--rule) 35px 36px);
+  background-position:0 0,0 22px}
+.notebook::before{content:"";position:absolute;left:16px;top:18px;bottom:18px;width:18px;
+  background:radial-gradient(circle at 9px 9px,#c7cdd6 0 6px,#8f99a8 6px 7px,transparent 7.5px) 0 0/18px 44px repeat-y}
+.notebook h2{margin:0 0 2px;font-family:var(--hand);font-weight:700;font-size:2.4rem;line-height:1.1;color:var(--navy)}
+.notebook .sub{margin:0 0 18px;color:var(--muted);max-width:44ch}
+.field{margin-bottom:16px}
+.field label{display:flex;justify-content:space-between;gap:8px;font-family:var(--hand);font-size:1.45rem;line-height:1.1;color:var(--navy);margin-bottom:2px}
+.field label .req{font-family:var(--body);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.9px;color:var(--muted);align-self:flex-end;padding-bottom:3px}
+.field input{width:100%;font:600 1.2rem var(--body);color:var(--ink);background:rgba(255,255,255,.75);border:2px solid var(--line);border-radius:8px;padding:10px 12px}
+.field input::placeholder{color:#c3ccd8;font-weight:500;opacity:1}
+.field input:focus::placeholder{color:transparent}
+.field input:focus{outline:none;border-color:var(--orange);background:var(--white)}
+.field input[aria-invalid="true"]{border-color:#E5383B}
+.err{display:block;font-size:.85rem;color:#b3262a;font-weight:600;margin-top:4px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 14px}
+@media(max-width:520px){.two{grid-template-columns:1fr}.notebook{padding-left:56px}.notebook::before{left:10px}.notebook{background-image:linear-gradient(90deg,transparent 44px,var(--margin) 44px,var(--margin) 46px,transparent 46px),repeating-linear-gradient(180deg,transparent 0 35px,var(--rule) 35px 36px)}}
+.optin{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start;background:#fff4e5;border:2px dashed #f2c58c;border-radius:10px;padding:12px 14px;margin:6px 0 18px;cursor:pointer}
+.optin input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--orange)}
+.optin b{display:block}
+.optin span{font-size:.92rem;color:var(--muted)}
+.actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.go{background:var(--orange);color:var(--navy);border:0;border-radius:10px;padding:13px 26px;font:800 1.2rem var(--display);letter-spacing:.8px;text-transform:uppercase;cursor:pointer;box-shadow:0 4px 0 #c96c00}
+.go:active{transform:translateY(2px);box-shadow:0 2px 0 #c96c00}
+.ghost{background:transparent;border:2px solid var(--navy);color:var(--navy);border-radius:10px;padding:11px 18px;font:700 1rem var(--body);cursor:pointer}
+.go:focus-visible,.ghost:focus-visible,.optin input:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.status{flex-basis:100%;font-size:.92rem;color:var(--muted);margin:4px 0 0;min-height:1.4em}
+.status.ok{color:#157a39;font-weight:600}
+
+/* Tag preview */
+.preview{position:relative;display:flex;flex-direction:column;align-items:center;padding-top:8px}
+.preview-label{font-family:var(--display);font-weight:700;letter-spacing:1.4px;text-transform:uppercase;font-size:.9rem;color:var(--navy);background:rgba(255,255,255,.85);padding:4px 12px;border-radius:999px;margin-bottom:6px}
+.string{width:4px;height:46px;background:repeating-linear-gradient(180deg,#d9a441 0 5px,#b9822a 5px 9px);border-radius:2px;margin-bottom:-14px;position:relative;z-index:2}
+.tag{position:relative;width:100%;max-width:340px;aspect-ratio:2.75/4.5;background:var(--white);border-radius:16px 16px 14px 14px;
+  clip-path:polygon(22% 0,78% 0,100% 13%,100% 100%,0 100%,0 13%);
+  box-shadow:0 18px 30px rgba(11,31,58,.22);overflow:hidden;display:flex;flex-direction:column;
+  filter:drop-shadow(0 12px 18px rgba(11,31,58,.18));transform:rotate(-2.5deg)}
+.tag-top{background:var(--navy);color:var(--white);padding:34px 18px 14px;display:flex;flex-direction:column;align-items:center;gap:8px;position:relative}
+.hole{position:absolute;top:12px;left:50%;width:22px;height:22px;margin-left:-11px;border-radius:50%;background:#eef2f6;box-shadow:inset 0 2px 4px rgba(0,0,0,.35),0 0 0 4px #c9ced6}
+.tag-logo{display:flex;align-items:center;gap:10px;margin-top:14px}
+.tag-logo img{width:44px;height:44px;border-radius:10px;border:2px solid rgba(255,255,255,.25)}
+.tag-logo .wm{font-family:var(--display);font-weight:800;line-height:.95;font-size:1.05rem;letter-spacing:.6px;text-transform:uppercase}
+.tag-logo .wm span{color:var(--orange)}
+.tag-body{flex:1;padding:16px 18px 14px;display:flex;flex-direction:column;gap:10px;min-height:0}
+.tl{display:block;font-size:.62rem;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted)}
+.tv{display:block;font-weight:700;font-size:1.15rem;line-height:1.2;border-bottom:1.5px solid var(--line);padding-bottom:4px;overflow-wrap:anywhere;min-height:1.6em}
+.tv.name{font-family:var(--display);font-size:1.6rem;letter-spacing:.3px}
+.tv.empty{color:#b3bdca;font-weight:500}
+.tag-foot{margin-top:auto;font-size:.66rem;color:var(--muted);text-align:center;border-top:1px dashed var(--line);padding-top:6px}
+.backbtn{display:flex;align-items:center;justify-content:center;gap:10px;max-width:340px;margin:26px auto 0;padding:13px 18px;border-radius:10px;background:var(--navy);color:var(--white);text-decoration:none;font:800 1.15rem var(--display);letter-spacing:.8px;text-transform:uppercase;border:2px solid var(--orange);box-shadow:0 4px 0 #050f1e}
+.backbtn span{color:var(--orange)}
+.backbtn:hover{background:#13294b}
+.backbtn:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.tip{max-width:340px;margin:18px auto 0;background:rgba(255,255,255,.92);border-radius:12px;padding:14px 16px;border-top:4px solid var(--fit);box-shadow:0 8px 20px rgba(11,31,58,.12)}
+.tip h3{margin:0 0 4px;font-family:var(--display);font-size:1.2rem;text-transform:uppercase;letter-spacing:.5px}
+.tip p{margin:0;font-size:.95rem}
+
+.howto{margin-top:30px;background:rgba(255,255,255,.94);border-radius:14px;padding:20px 22px;box-shadow:0 10px 26px rgba(11,31,58,.12)}
+.howto h2{margin:0 0 10px;font-family:var(--display);font-size:1.6rem;text-transform:uppercase;letter-spacing:.5px}
+.howto ol{margin:0;padding-left:1.3em;display:grid;gap:6px;max-width:70ch}
+.ad{margin-top:24px;border:2px dashed #aab6c6;border-radius:10px;padding:18px;text-align:center;color:#7d8a9c;background:rgba(255,255,255,.7);font-size:.9rem}
+footer{text-align:center;padding-block:28px 36px;color:var(--muted);font-size:.9rem}
+footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;margin-bottom:8px}
+footer a{color:var(--navy);font-weight:600}
+
+/* Print: only the two tags */
+.print-sheet{display:none}
+@media print{
+  @page{size:letter;margin:0.5in}
+  body{background:none!important}
+  .screen{display:none!important}
+  .print-sheet{display:flex;justify-content:center;gap:0.5in;padding-top:0.25in}
+  .ptag{width:2.75in;height:4.5in;border:1.5px dashed #888;padding:0.08in;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .ptag .tag{max-width:none;width:100%;height:100%;aspect-ratio:auto;transform:none;filter:none;box-shadow:none;clip-path:none;border:1px solid #0B1F3A;border-radius:10px}
+  .ptag .tv.empty{visibility:hidden}
+  .cutnote{position:fixed;bottom:0.3in;left:0;right:0;text-align:center;font:12px var(--body);color:#555}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="screen">
+  <div class="wrap">
+    <a class="hero" href="index.html" aria-label="Luggage Size and Weight home"><img src="sign.jpg" alt="Airport sign reading Luggage Size and Weight, luggagesizeandweight.com"></a>
+    <a class="crumb" href="index.html">← Back to the bag checker</a>
+    <p class="tagline">Free printable luggage tag. <span>Fill it in, print it, and you're done.</span></p>
+
+    <div class="layout">
+      <form class="notebook" id="tagForm" novalidate>
+        <h2>My luggage tag</h2>
+        <p class="sub">Type your details and watch your tag fill in.</p>
+
+        <div class="field">
+          <label for="name">Your name <span class="req">Required</span></label>
+          <input id="name" autocomplete="name" placeholder="Alex Rivera" maxlength="40">
+        </div>
+        <div class="two">
+          <div class="field">
+            <label for="phone">Phone <span class="req">Required</span></label>
+            <input id="phone" type="tel" autocomplete="tel" placeholder="(330) 555-0142" maxlength="24">
+          </div>
+          <div class="field">
+            <label for="email">Email <span class="req">Optional</span></label>
+            <input id="email" type="email" autocomplete="email" placeholder="alex@example.com" maxlength="60">
+          </div>
+        </div>
+        <div class="field">
+          <label for="note">Flight or trip note <span class="req">Optional</span></label>
+          <input id="note" placeholder="UA 1482 · Cleveland to Tampa" maxlength="40">
+        </div>
+
+        <label class="optin" for="optin">
+          <input type="checkbox" id="optin">
+          <div><b>Send me travel tips and baggage rule updates</b><span>From Luggage Size and Weight. Needs an email above. Unsubscribe anytime. See our <a href="privacy.html">privacy policy</a>.</span></div>
+        </label>
+
+        <div class="actions">
+          <button class="go" type="submit">Print my tags</button>
+          <button class="ghost" type="button" id="clear">Clear the form</button>
+          <p class="status" id="status" role="status"></p>
+        </div>
+      </form>
+
+      <div>
+        <div class="preview" aria-label="Live preview of your luggage tag">
+          <span class="preview-label">Live preview</span>
+          <div class="string" aria-hidden="true"></div>
+          <div class="tag" id="tagScreen"></div>
+        </div>
+        <a class="backbtn" href="index.html"><span aria-hidden="true">&larr;</span> Back to the bag checker</a>
+        <div class="tip">
+          <h3>Safety tip</h3>
+          <p>Put only your name, phone and email on the outside of your bag. Leave your home address off, because it tells strangers your house may be empty. Tuck a copy of your details inside the bag too, in case the tag gets torn off.</p>
+        </div>
+      </div>
+    </div>
+
+    <section class="howto">
+      <h2>How to use your tag</h2>
+      <ol>
+        <li>Print on plain letter paper. You get two tags per sheet.</li>
+        <li>Cut along the dashed lines.</li>
+        <li>Slip it into a clear tag holder, or cover both sides with clear packing tape.</li>
+        <li>Punch the hole and loop it onto your handle with a zip tie or string.</li>
+      </ol>
+    </section>
+
+    <div class="ad">Ad space</div>
+  </div>
+
+  <footer class="wrap">
+    <nav><a href="index.html">Bag checker</a><a href="about.html">About</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="contact.html">Contact</a></nav>
+    © 2026 Keen Pilot Labs · luggagesizeandweight.com
+  </footer>
+</div>
+
+<div class="print-sheet" aria-hidden="true">
+  <div class="ptag"><div class="tag" id="tagP1"></div></div>
+  <div class="ptag"><div class="tag" id="tagP2"></div></div>
+  <div class="cutnote">Cut along the dashed lines · luggagesizeandweight.com</div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const F={name:$("name"),phone:$("phone"),email:$("email"),note:$("note")};
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function row(label,val,placeholder,cls){
+  const v=val.trim();
+  return '<div><span class="tl">'+label+'</span><span class="tv '+(cls||"")+(v?"":" empty")+'">'+(v?esc(v):placeholder)+'</span></div>';
+}
+function tagHTML(){
+  return '<div class="tag-top"><span class="hole"></span><div class="tag-logo"><img src="icon.png" alt=""><div class="wm">Luggage<br><span>Size</span> &amp; Weight</div></div></div>'+
+    '<div class="tag-body">'+
+      row("Name",F.name.value,"Your name","name")+
+      row("Phone",F.phone.value,"Your phone")+
+      row("Email",F.email.value,"Your email (optional)")+
+      row("Trip",F.note.value,"Flight or trip (optional)")+
+      '<div class="tag-foot">If found, please call or email. Thank you!</div>'+
+    '</div>';
+}
+function render(){const h=tagHTML();["tagScreen","tagP1","tagP2"].forEach(id=>$(id).innerHTML=h);}
+Object.values(F).forEach(i=>i.addEventListener("input",()=>{i.removeAttribute("aria-invalid");clearErr(i);render();}));
+
+function clearErr(i){const e=i.parentElement.querySelector(".err");if(e)e.remove();}
+function setErr(i,msg){clearErr(i);i.setAttribute("aria-invalid","true");const s=document.createElement("span");s.className="err";s.textContent=msg;i.parentElement.appendChild(s);}
+
+$("tagForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  let ok=true;
+  if(!F.name.value.trim()){setErr(F.name,"Add your name so the tag can be returned to you.");ok=false;}
+  if(F.phone.value.replace(/\D/g,"").length<7){setErr(F.phone,"Add a phone number with at least 7 digits.");ok=false;}
+  const email=F.email.value.trim();
+  if(email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){setErr(F.email,"Check the email. It should look like name@example.com.");ok=false;}
+  if($("optin").checked && !email){setErr(F.email,"Add your email to get travel tips, or untick the box.");ok=false;}
+  const st=$("status");
+  if(!ok){st.className="status";st.textContent="Fix the highlighted boxes, then print.";(document.querySelector('[aria-invalid="true"]')||F.name).focus();return;}
+  render();
+  st.className="status ok";
+  st.textContent=$("optin").checked?"Opening print. Once the site is live, this will also sign up "+email+" for travel tips.":"Opening print. Your two tags are ready.";
+  try{window.print();}catch(err){}
+});
+$("clear").addEventListener("click",()=>{
+  Object.values(F).forEach(i=>{i.value="";i.removeAttribute("aria-invalid");clearErr(i);});
+  $("optin").checked=false;$("status").textContent="";render();F.name.focus();
+});
+render();
+// Always open at the top so the form is the first thing people see
+try{if("scrollRestoration" in history)history.scrollRestoration="manual";}catch(e){}
+window.addEventListener("load",()=>window.scrollTo(0,0));
+window.scrollTo(0,0);
+</script>
+</body>
+</html>

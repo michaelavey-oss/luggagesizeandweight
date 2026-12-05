@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Baggage news and updates | Luggage Size and Weight</title>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1952415003085369" crossorigin="anonymous"></script>
+<meta name="description" content="The latest news on airline baggage fees, carry-on size rules and checked bag changes, updated automatically.">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="pages.css">
+</head>
+<body>
+<div class="wrap">
+  <a class="hero" href="index.html" aria-label="Luggage Size and Weight home"><img src="sign.jpg" alt="Airport sign reading Luggage Size and Weight, luggagesizeandweight.com"></a>
+  <a class="crumb" href="index.html">&larr; Back to the bag checker</a>
+  <main class="card">
+    <h1>Baggage news and updates</h1>
+    <p class="updated" id="newsUpdated">Headlines update automatically about once an hour.</p>
+    <p class="lead">The latest stories on airline bag fees, carry-on size rules and checked bag changes.</p>
+    <ul class="news" id="newsList" aria-live="polite">
+      <li class="news-msg">Loading the latest headlines&hellip;</li>
+    </ul>
+    <p class="center"><a class="btn" href="index.html">See if my bag fits</a></p>
+    <p class="fine">Headlines and links come from news websites through a news search. We don't write these stories, and a news report isn't the airline's official rule. Always check your airline's own website before you fly.</p>
+  </main>
+  <div class="ad">Ad space</div>
+</div>
+<footer class="wrap">
+  <nav><a href="index.html">Bag checker</a><a href="tag.html">Printable luggage tag</a><a href="about.html">About</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="contact.html">Contact</a></nav>
+  &copy; 2026 Keen Pilot Labs &middot; luggagesizeandweight.com
+</footer>
+<script>
+// Feed comes from the separate news Worker (luggage-news).
+const NEWS_URL="https://news.luggagesizeandweight.com/";
+(function(){
+  const list=document.getElementById("newsList");
+  function msg(t){list.innerHTML="";const li=document.createElement("li");li.className="news-msg";li.textContent=t;list.appendChild(li);}
+  function ago(iso){if(!iso)return"";const d=new Date(iso),h=Math.round((Date.now()-d)/36e5);
+    if(h<1)return"Just now";if(h<24)return h+(h===1?" hour ago":" hours ago");const days=Math.round(h/24);
+    if(days<8)return days+(days===1?" day ago":" days ago");return d.toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"});}
+  fetch(NEWS_URL).then(r=>{if(!r.ok)throw 0;return r.json();}).then(data=>{
+    const items=(data.items||[]).filter(i=>/^https?:\/\//.test(i.link));
+    if(!items.length){msg("No new baggage headlines right now. Check back soon.");return;}
+    list.innerHTML="";
+    items.forEach(i=>{
+      const li=document.createElement("li"),a=document.createElement("a"),m=document.createElement("span");
+      a.href=i.link;a.target="_blank";a.rel="noopener nofollow";a.textContent=i.title;
+      m.className="news-meta";m.textContent=[i.source,ago(i.date)].filter(Boolean).join(" \u00b7 ");
+      li.appendChild(a);li.appendChild(m);list.appendChild(li);
+    });
+  }).catch(()=>msg("News couldn't load right now. Please try again in a little while."));
+})();
+</script>
+</body>
+</html>
