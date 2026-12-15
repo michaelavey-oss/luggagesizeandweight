@@ -1,4 +1,3 @@
 # Posting queue for luggagesizeandweight.com. One article per line, top posts first.
 # page file | picture 1 | picture 2 | Travel help button title | button subtitle
-europe-budget-airline-carry-on.html | europe-carry-on-1.jpg | europe-carry-on-2.jpg | Europe budget airlines | Carry-on sizes
 first-international-trip-packing.html | first-trip-packing-1.jpg | first-trip-packing-2.jpg | First trip abroad | Packing checklist
