@@ -9,3 +9,7 @@ To post an article it:
 4. Checks the live page.
 
 Pictures are wide 16:9, saved as JPG about 1400 px wide. Pinterest pins go in "site-files 2/pins/".
+
+## Pins (added Dec 23, 2026)
+Name pins after picture 1: pin-cruise-luggage-1.jpg / -2.jpg and pin-mexico-packing-1.jpg / -2.jpg. Tall photos without text go in as pinphoto-NAME-1.jpg / -2.jpg.
+Headlines: cruise 1 "What Luggage to Bring on a Cruise", cruise 2 "Your Cruise Boarding Day Bag"; Mexico 1 "Packing for Mexico", Mexico 2 "Don't Pack a Vape for Mexico".
