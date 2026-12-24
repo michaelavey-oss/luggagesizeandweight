@@ -1,4 +1,5 @@
 # Posting queue for luggagesizeandweight.com. One article per line, top posts first.
 # page file | picture 1 | picture 2 | Travel help button title | button subtitle
 what-luggage-to-bring-on-a-cruise.html | cruise-luggage-1.jpg | cruise-luggage-2.jpg | Cruise luggage | What to bring on board
+carrying-money-on-a-cruise.html | cruise-carry-1.jpg | cruise-carry-2.jpg | Cruise money bags | Where to keep cash and cards
 packing-for-mexico.html | mexico-packing-1.jpg | mexico-packing-2.jpg | Packing for Mexico | Bags and customs rules
